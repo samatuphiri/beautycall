@@ -400,7 +400,6 @@ export default function KaniLanding() {
                 </p>
               </div>
             )}
-            </div>
           </FadeSection>
 
           {/* Durations + Addons */}
