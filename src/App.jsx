@@ -120,7 +120,7 @@ export default function KaniLanding() {
   const firstDay = getFirstDay(calYear, calMonth);
   const monthName = new Date(calYear, calMonth).toLocaleString("default", { month: "long" });
 
-  const categoryServices = activeCategory === 0 || activeCategory === 1 ? services.individual : activeCategory === 2 ? services.events : services.corporate;
+  const categoryServices = activeCategory === 0 ? services.individual : activeCategory === 1 ? services.individual.filter((service) => service !== "Couples Massage") : activeCategory === 2 ? services.events : services.corporate;
 
   return (
     <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", background: "#0a1128", color: "#f5ebe8", minHeight: "100vh", overflowX: "hidden" }}>
