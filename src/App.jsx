@@ -19,6 +19,23 @@ const services = {
   ]
 };
 
+const serviceDescriptions = {
+  "Royalty Massage": "A signature four-hand experience performed by two therapists working in synchrony. Designed to create an immersive, indulgent experience with coordinated movements and continuous attention.",
+  "Couples Massage": "Enjoy a shared massage experience with two clients receiving their treatments simultaneously. A relaxing way to unwind together while each person receives individual attention.",
+  "Deep Tissue": "A focused massage using slower strokes and firmer pressure to work on deeper muscle layers and areas of persistent tension. Pressure is adapted to individual comfort.",
+  "Swedish": "A classic relaxation massage using flowing strokes, gentle kneading and rhythmic movements to ease everyday tension and encourage relaxation.",
+  "Aromatherapy": "A soothing massage incorporating selected essential oils to complement the experience through calming aromas and flowing massage techniques.",
+  "Manual Lymphatic Drainage": "A specialised, gentle massage technique using light, rhythmic movements to encourage the natural movement of lymph fluid. Performed by a suitably trained therapist.",
+  "Thai": "A traditional treatment combining assisted stretches, rhythmic pressure and guided movements to encourage mobility and relaxation.",
+  "Hot/Cold Stone": "A distinctive treatment incorporating heated and cooled stones alongside massage techniques to create a contrasting sensory experience.",
+  "Pre/Post Natal": "A carefully adapted massage experience designed around the comfort and changing needs of expectant and new mothers, with appropriate positioning and techniques.",
+  "Reflexology": "A focused treatment applying pressure to specific areas of the feet, based on traditional reflexology techniques, for a calming and restorative experience.",
+  "Geriatric": "A gentle, personalised massage adapted to the comfort, mobility and individual needs of older adults.",
+  "Back, Neck & Shoulders": "A targeted treatment concentrating on the back, neck and shoulder areas, using focused massage techniques to ease everyday muscular tension.",
+  "Leg Work": "A focused massage for the legs, using techniques suited to tired or tense muscles. Ideal for those who spend long periods standing, walking or exercising.",
+  "Sports Massage": "A focused treatment tailored to physically active individuals, incorporating techniques suited to muscular preparation, recovery and general maintenance."
+};
+
 const durations = ["60 min", "90 min", "120 min"];
 const addons = ["Facial Massage", "Head Massage", "Body Exfoliation", "Body Wrap + Exfoliation", "Foot Soak & Scrub"];
 
@@ -63,6 +80,7 @@ function getFirstDay(year, month) {
 export default function KaniLanding() {
   const [scrolled, setScrolled] = useState(false);
   const [activeCategory, setActiveCategory] = useState(0);
+  const [expandedService, setExpandedService] = useState(null);
   const [selectedService, setSelectedService] = useState(1);
   const [selectedDuration, setSelectedDuration] = useState(1);
   const [selectedAddons, setSelectedAddons] = useState([]);
@@ -302,7 +320,7 @@ export default function KaniLanding() {
               {["Individual & Couples", "Small Groups", "Events & Celebrations", "Corporate Wellness"].map((cat, i) => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(i)}
+                  onClick={() => { setActiveCategory(i); setExpandedService(null); }}
                   className="sans"
                   style={{
                     padding: "10px 24px", borderRadius: 100, fontSize: 12, letterSpacing: "0.1em",
@@ -331,13 +349,35 @@ export default function KaniLanding() {
               </div>
             </div>
             <div ref={serviceTrackRef} className="service-track" tabIndex={0} aria-label="Browse massage services">
-              {categoryServices.map((svc, i) => (
-                <article key={svc} className="service-slide">
-                  <div className="tag" style={{ fontSize: 9, letterSpacing: ".18em" }}>Experience {String(i + 1).padStart(2, "0")}</div>
-                  <div style={{ fontSize: 21, fontWeight: 300, lineHeight: 1.25, marginTop: 22 }}>{svc}</div>
-                  <div style={{ color: "#d4a5a2", fontSize: 18, alignSelf: "flex-end", marginTop: 16 }} aria-hidden="true">↗</div>
-                </article>
-              ))}
+              {categoryServices.map((svc, i) => {
+                const isExpanded = expandedService === svc;
+                return (
+                  <article
+                    key={svc}
+                    className="service-slide"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    onClick={() => setExpandedService(isExpanded ? null : svc)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setExpandedService(isExpanded ? null : svc);
+                      }
+                    }}
+                    style={{ cursor: "pointer", borderColor: isExpanded ? "rgba(212,165,162,.75)" : undefined, background: isExpanded ? "linear-gradient(145deg,rgba(212,165,162,.12),rgba(255,255,255,.025))" : undefined }}
+                  >
+                    <div className="tag" style={{ fontSize: 9, letterSpacing: ".18em" }}>Experience {String(i + 1).padStart(2, "0")}</div>
+                    <div style={{ fontSize: 21, fontWeight: 300, lineHeight: 1.25, marginTop: 22 }}>{svc}</div>
+                    {isExpanded && serviceDescriptions[svc] && (
+                      <p className="sans" style={{ color: "rgba(245,235,232,.68)", fontSize: 13, lineHeight: 1.75, marginTop: 16 }}>
+                        {serviceDescriptions[svc]}
+                      </p>
+                    )}
+                    <div style={{ color: "#d4a5a2", fontSize: 18, alignSelf: "flex-end", marginTop: 16 }} aria-hidden="true">{isExpanded ? "−" : "↗"}</div>
+                  </article>
+                );
+              })}
             </div>
           </FadeSection>
 
