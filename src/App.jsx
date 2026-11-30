@@ -33,7 +33,12 @@ const serviceDescriptions = {
   "Geriatric": "A gentle, personalised massage adapted to the comfort, mobility and individual needs of older adults.",
   "Back, Neck & Shoulders": "A targeted treatment concentrating on the back, neck and shoulder areas, using focused massage techniques to ease everyday muscular tension.",
   "Leg Work": "A focused massage for the legs, using techniques suited to tired or tense muscles. Ideal for those who spend long periods standing, walking or exercising.",
-  "Sports Massage": "A focused treatment tailored to physically active individuals, incorporating techniques suited to muscular preparation, recovery and general maintenance."
+  "Sports Massage": "A focused treatment tailored to physically active individuals, incorporating techniques suited to muscular preparation, recovery and general maintenance.",
+  "Bridal Party Recovery": "A dedicated pampering experience for the bridal party. From relaxing massages to beauty treatments, we bring a little calm and indulgence to the celebrations before the big day.",
+  "Birthday Wellness Events": "Make a birthday celebration a little different with a tailored wellness experience. Guests can enjoy massages, beauty treatments and relaxing spa experiences in the comfort of your chosen venue.",
+  "Wedding Wellness": "Thoughtfully curated wellness and pampering experiences for weddings. Whether preparing for the ceremony or unwinding afterwards, we help create moments of relaxation for the couple and their guests.",
+  "Private Celebrations": "Bring a touch of luxury to your private gathering with a personalised mobile spa experience. We tailor the treatments and setup to suit the occasion, venue and people attending.",
+  "Wellness Retreats": "Enhance your retreat with carefully selected massage, beauty and relaxation experiences. We work around your programme to create opportunities for guests to pause, recharge and reconnect."
 };
 
 const durations = ["60 min", "90 min", "120 min"];
