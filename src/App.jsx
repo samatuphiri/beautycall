@@ -193,8 +193,20 @@ export default function KaniLanding() {
         .noise { position: fixed; inset: 0; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-repeat: repeat; z-index: 9999; }
         @media (max-width: 768px) {
           .hide-mobile { display: none !important; }
-          .hero-grid { grid-template-columns: 1fr !important; }
-          .hero-image-container { width: 100%; max-width: 520px; margin-inline: auto; }
+          .hero-section { min-height: auto !important; padding: 112px 24px 56px !important; }
+          .hero-grid {
+            width: 100% !important;
+            max-width: 560px !important;
+            margin-inline: auto !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            justify-items: center !important;
+            gap: 40px !important;
+          }
+          .hero-copy { width: 100%; text-align: center; }
+          .hero-copy p { margin-left: auto !important; margin-right: auto !important; }
+          .hero-actions { justify-content: center; }
+          .hero-stats { justify-content: center; flex-wrap: wrap; gap: 24px !important; }
+          .hero-image-container { width: 100%; max-width: 520px; margin: 0 auto; justify-self: center; }
           .hero-image-container img { object-position: center center; }
           .booking-grid { grid-template-columns: 1fr !important; }
           .cat-grid { grid-template-columns: 1fr !important; }
@@ -243,9 +255,9 @@ export default function KaniLanding() {
       </nav>
 
       {/* HERO */}
-      <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "120px 48px 80px" }}>
+      <section className="hero-section" style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "120px 48px 80px" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }} className="hero-grid">
-          <div>
+          <div className="hero-copy">
             <FadeSection delay={0}>
               <div className="tag" style={{ marginBottom: 28 }}>Luxury Wellness · Cape Town</div>
               <h1 style={{ fontSize: "clamp(56px, 7vw, 96px)", fontWeight: 300, lineHeight: 0.9, letterSpacing: "-0.01em", marginBottom: 32 }}>
@@ -258,7 +270,7 @@ export default function KaniLanding() {
               <p className="sans" style={{ fontSize: 15, color: "rgba(245,235,232,0.6)", lineHeight: 1.8, maxWidth: 420, marginBottom: 40 }}>
                 BeautyCall transforms your home, hotel, or workspace into a private sanctuary. Premium mobile massage therapy — delivered to you throughout Cape Town.
               </p>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div className="hero-actions" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <button className="btn-primary" style={{ padding: "14px 32px", borderRadius: 100 }}
                   onClick={() => document.getElementById("booking").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}>
                   Book Your Experience
@@ -270,7 +282,7 @@ export default function KaniLanding() {
               </div>
             </FadeSection>
             <FadeSection delay={0.3}>
-              <div style={{ marginTop: 56, display: "flex", gap: 48 }}>
+              <div className="hero-stats" style={{ marginTop: 56, display: "flex", gap: 48 }}>
                 {[["14+", "Treatments"], ["4", "Categories"], ["Cape Town", "Coverage"]].map(([n, l]) => (
                   <div key={l}>
                     <div style={{ fontSize: 28, fontWeight: 300, letterSpacing: "-0.02em" }}>{n}</div>
