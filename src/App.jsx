@@ -38,7 +38,10 @@ const serviceDescriptions = {
   "Birthday Wellness Events": "Make a birthday celebration a little different with a tailored wellness experience. Guests can enjoy massages, beauty treatments and relaxing spa experiences in the comfort of your chosen venue.",
   "Wedding Wellness": "Thoughtfully curated wellness and pampering experiences for weddings. Whether preparing for the ceremony or unwinding afterwards, we help create moments of relaxation for the couple and their guests.",
   "Private Celebrations": "Bring a touch of luxury to your private gathering with a personalised mobile spa experience. We tailor the treatments and setup to suit the occasion, venue and people attending.",
-  "Wellness Retreats": "Enhance your retreat with carefully selected massage, beauty and relaxation experiences. We work around your programme to create opportunities for guests to pause, recharge and reconnect."
+  "Wellness Retreats": "Enhance your retreat with carefully selected massage, beauty and relaxation experiences. We work around your programme to create opportunities for guests to pause, recharge and reconnect.",
+  "Corporate Wellness Days": "Bring relaxation and wellbeing into the workplace with a dedicated corporate wellness experience. We provide on-site massage and pampering services designed to give employees a chance to pause, recharge and return to their day feeling refreshed.",
+  "Sports Event Recovery": "Support athletes and active participants with tailored recovery treatments at sporting events. From focused sports massage to treatments for tired muscles, we help make recovery part of the event experience.",
+  "Ongoing Wellness Programs": "Make employee wellbeing an ongoing priority with a recurring wellness programme tailored to your organisation. We work with your team to arrange regular on-site treatments that fit your workplace, schedule and wellness objectives."
 };
 
 const durations = ["60 min", "90 min", "120 min"];
