@@ -194,6 +194,8 @@ export default function KaniLanding() {
         @media (max-width: 768px) {
           .hide-mobile { display: none !important; }
           .hero-grid { grid-template-columns: 1fr !important; }
+          .hero-image-container { width: 100%; max-width: 520px; margin-inline: auto; }
+          .hero-image-container img { object-position: center center; }
           .booking-grid { grid-template-columns: 1fr !important; }
           .cat-grid { grid-template-columns: 1fr !important; }
           .svc-grid { grid-template-columns: 1fr 1fr !important; }
@@ -280,7 +282,7 @@ export default function KaniLanding() {
           </div>
 
           <FadeSection delay={0.1}>
-            <div style={{ position: "relative" }}>
+            <div className="hero-image-container" style={{ position: "relative" }}>
               <div style={{ position: "absolute", inset: -24, background: "radial-gradient(ellipse, rgba(212,165,162,0.2) 0%, transparent 70%)", borderRadius: "50%" }} />
               <div style={{ borderRadius: 40, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", position: "relative" }}>
                 <img
