@@ -213,13 +213,33 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
   };
 
   const toggleExperienceType = (id) => {
-    update(
-      "experienceTypes",
-      form.experienceTypes.includes(id)
-        ? form.experienceTypes.filter((item) => item !== id)
-        : [...form.experienceTypes, id]
-    );
+    setForm((current) => ({
+      ...current,
+      experienceTypes: current.experienceTypes.includes(id)
+        ? current.experienceTypes.filter((item) => item !== id)
+        : [...current.experienceTypes, id],
+    }));
+    setSubmitError("");
   };
+
+  const selectedServiceNames = new Set(
+    form.experienceTypes.flatMap((id) =>
+      EXPERIENCE_TYPES.find((experience) => experience.id === id)?.services || []
+    )
+  );
+
+  const suggestedServiceGroups = SERVICE_GROUPS
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((name) => selectedServiceNames.has(name)),
+    }))
+    .filter((group) => group.items.length > 0);
+
+  const additionalExperienceNames = Array.from(new Set(
+    form.experienceTypes.flatMap((id) =>
+      EXPERIENCE_TYPES.find((experience) => experience.id === id)?.extras || []
+    )
+  ));
 
   const toggleExperienceAddon = (name) => {
     update(
@@ -375,18 +395,11 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
                 <div className="events-service-group">
                   <h3>Services to include</h3>
                   <p className="events-hint">Select any services you'd like. You can leave the guest quantity undecided.</p>
-                  {SERVICE_GROUPS.map((group) => {
-                    const relevantItems = group.items.filter((name) =>
-                      form.experienceTypes.some((id) =>
-                        EXPERIENCE_TYPES.find((experience) => experience.id === id)?.services.includes(name)
-                      )
-                    );
-                    if (!relevantItems.length) return null;
-                    return (
+                  {suggestedServiceGroups.map((group) => (
                       <div className="events-service-group" key={group.title}>
                         <h3>{group.title}</h3>
                         <div className="events-service-list">
-                          {relevantItems.map((name) => {
+                          {group.items.map((name) => {
                             const item = form.services[name] || { selected: false, quantity: "10" };
                             return (
                               <div className="events-service-option" key={name}>
@@ -451,18 +464,13 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
                           })}
                         </div>
                       </div>
-                    );
-                  })}
+                    ))}
 
-                  {Array.from(new Set(form.experienceTypes.flatMap((id) =>
-                    EXPERIENCE_TYPES.find((experience) => experience.id === id)?.extras || []
-                  ))).length > 0 && (
+                  {additionalExperienceNames.length > 0 && (
                     <div className="events-service-group">
                       <h3>Additional experiences</h3>
                       <div className="events-choice-grid events-choice-grid-two">
-                        {Array.from(new Set(form.experienceTypes.flatMap((id) =>
-                          EXPERIENCE_TYPES.find((experience) => experience.id === id)?.extras || []
-                        ))).map((name) => (
+                        {additionalExperienceNames.map((name) => (
                           <ChoiceCard key={name} checked={form.experienceAddons.includes(name)} onChange={() => toggleExperienceAddon(name)}>
                             {name}
                           </ChoiceCard>
