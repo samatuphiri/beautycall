@@ -143,7 +143,7 @@ export default function KaniBookingConfigurator(){
 
   async function submitEventsEnquiry(enquiry){
     await saveEventEnquiry(enquiry);
-    const services=(enquiry.services||[]).map(item=>'• '+item.name+': '+(item.quantity===null?'Quantity undecided':item.quantity+' guests')).join('\\n')||'None selected yet';
+    const services=(enquiry.services||[]).map(item=>'• '+item.name+': '+(item.quantity===null?'Quantity undecided':item.quantity+' guests')).join('\n')||'None selected yet';
     const message=[
       'Hi Beauty Call team! I have an Events & Celebrations enquiry.',
       'Event: '+(enquiry.eventType==='Other'?enquiry.otherEventType:enquiry.eventType||'Not specified'),
@@ -167,7 +167,7 @@ export default function KaniBookingConfigurator(){
       'Phone: '+enquiry.phone,
       'Email: '+enquiry.email,
       'Preferred response: '+(enquiry.contactChannel||'WhatsApp')
-    ].join('\\n');
+    ].join('\n');
     return 'https://wa.me/27624771887?text='+encodeURIComponent(message);
   }
 
