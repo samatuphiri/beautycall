@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import './KaniBookingConfigurator.css';
 import EventsEnquiry from './EventsEnquiry.jsx';
+import { saveEventEnquiry } from './eventEnquirySubmission.js';
 
 const SERVICES={
   swedish:{id:'swedish',name:'Swedish',description:'Gentle flowing strokes for relaxation.',durations:{60:750,90:950,120:1150}},
@@ -140,6 +141,36 @@ export default function KaniBookingConfigurator(){
   const back=()=>setStep(s=>Math.max(s-1,0));
   const selectCategory=id=>{if(id!==cat)setItems([]);setCat(id)};
 
+  async function submitEventsEnquiry(enquiry){
+    await saveEventEnquiry(enquiry);
+    const services=(enquiry.services||[]).map(item=>'• '+item.name+': '+(item.quantity===null?'Quantity undecided':item.quantity+' guests')).join('\\n')||'None selected yet';
+    const message=[
+      'Hi Beauty Call team! I have an Events & Celebrations enquiry.',
+      'Event: '+(enquiry.eventType==='Other'?enquiry.otherEventType:enquiry.eventType||'Not specified'),
+      'Attendance: '+(enquiry.attendance??'Not specified'),
+      'Date: '+(enquiry.dateChoice==='undecided'?'To be confirmed':enquiry.eventDate||'Not specified'),
+      'Venue: '+([enquiry.venueName,enquiry.venueAddress].filter(Boolean).join(', ')||'To be confirmed'),
+      'Venue confirmed: '+(enquiry.venueConfirmed||'Not specified'),
+      'Experience types: '+((enquiry.experienceTypes||[]).join(', ')||'Not specified'),
+      'Additional experiences: '+((enquiry.experienceAddons||[]).join(', ')||'None'),
+      'Requested services:', services,
+      'Experience description: '+(enquiry.experienceDescription||'None'),
+      'Event time: '+([enquiry.startTime,enquiry.endTime].filter(Boolean).join('–')||'To be confirmed'),
+      'Treatment space: '+(enquiry.treatmentSpace||'Not specified'),
+      'Access details: '+(enquiry.accessDetails||'None'),
+      'Parking: '+(enquiry.parkingDetails||'None'),
+      'Setup: '+(enquiry.setupDetails||'None'),
+      'Special requirements: '+(enquiry.specialRequirements||'None'),
+      'Budget: '+(enquiry.budgetChoice==='amount'?(enquiry.budgetAmount?'R'+enquiry.budgetAmount:'Amount not specified'):'Quotation requested'),
+      'Additional comments: '+(enquiry.additionalComments||'None'),
+      'Organiser: '+enquiry.fullName,
+      'Phone: '+enquiry.phone,
+      'Email: '+enquiry.email,
+      'Preferred response: '+(enquiry.contactChannel||'WhatsApp')
+    ].join('\\n');
+    return 'https://wa.me/27624771887?text='+encodeURIComponent(message);
+  }
+
   function sendWA(){
     const simultaneousIndividual=items.length===2&&items.every(it=>it.bookingArrangement==='simultaneous');
     const isGroupBooking=items.length>0&&items.every(it=>it.groupTherapistCount!==undefined);
@@ -203,7 +234,7 @@ ${notes?notes+'\n\n':''}Would you please let me know if this works and if you ne
     window.open(`https://wa.me/27624771887?text=${encodeURIComponent(msg)}`,'_blank');
   }
 
-  if(showEventsEnquiry)return React.createElement(EventsEnquiry,{onBack:()=>setShowEventsEnquiry(false)});
+  if(showEventsEnquiry)return React.createElement(EventsEnquiry,{onSubmit:submitEventsEnquiry,onBack:()=>setShowEventsEnquiry(false)});
 
   return React.createElement('div',{ref:bookingRootRef,className:'kani-booking-root wrap'},
     React.createElement('div',{className:'site-header'},

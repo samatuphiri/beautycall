@@ -155,6 +155,7 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
   const [stage, setStage] = useState(0);
   const [form, setForm] = useState(emptyForm);
   const [submitError, setSubmitError] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const update = (key, value) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -267,7 +268,9 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
     }
     try {
       setSubmitError("");
-      await onSubmit(summary);
+      const nextUrl = await onSubmit(summary);
+      if (typeof nextUrl !== "string" || !nextUrl.startsWith("https://wa.me/")) throw new Error("WhatsApp handoff unavailable.");
+      setWhatsappUrl(nextUrl);
     } catch {
       setSubmitError("We couldn't submit the enquiry. Please try again.");
     }
@@ -590,6 +593,7 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
               </div>
               <p className="events-hint">You'll be able to review the complete enquiry before it is sent. We will also save it to Beauty Call's enquiry records when the secure submission connection is added.</p>
               {submitError && <p className="events-error" role="alert">{submitError}</p>}
+              {whatsappUrl && <div className="events-review" role="status"><p><strong>Your enquiry has been saved.</strong></p><p>Continue to WhatsApp to send the details to Beauty Call.</p><button type="button" className="events-next" onClick={() => { window.location.href = whatsappUrl; }}>Continue to WhatsApp</button></div>}
             </div>
           )}
 
@@ -598,7 +602,7 @@ export default function EventsEnquiry({ onSubmit, onBack }) {
             {stage < STAGES.length - 1 ? (
               <button type="button" className="events-next" onClick={next} disabled={!canContinue()}>Continue</button>
             ) : (
-              <button type="submit" className="events-next" disabled={!canContinue()}>Submit event enquiry</button>
+              <button type="submit" className="events-next" disabled={!canContinue() || Boolean(whatsappUrl)}>Save event enquiry</button>
             )}
           </div>
         </form>
